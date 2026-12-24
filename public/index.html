@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA LUXE | Local Boutiques & Lifestyle</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #d4af37;
+      --bg-dark: #070709;
+    }
+    body {
+      background-color: var(--bg-dark);
+      color: #f4f4f6;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+    .font-serif-lux { font-family: 'Cinzel', serif; }
+    
+    /* 4K Ultra-Smooth Mesh Gradient Background */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: 
+        radial-gradient(circle at 15% 20%, rgba(212, 175, 55, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 75%, rgba(120, 80, 255, 0.07), transparent 45%),
+        #070709;
+    }
+
+    /* Glassmorphism Cards */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-8px) scale(1.01);
+      border-color: rgba(212, 175, 55, 0.45);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 30px rgba(212, 175, 55, 0.12);
+    }
+
+    /* Gold Shimmer Text */
+    .gold-gradient {
+      background: linear-gradient(135deg, #fff6d6 0%, #d4af37 50%, #aa821c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #070709; }
+    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #d4af37; }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg"></div>
+
+  <!-- PREMIUM STICKY HEADER -->
+  <header class="fixed top-0 w-full z-40 border-b border-white/10 bg-black/60 backdrop-blur-2xl">
+    <div class="max-w-[1600px] mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo + SECRET ADMIN TRIGGER -->
+      <div class="flex items-center gap-2 select-none">
+        <a href="#" id="brandLogo" class="font-serif-lux text-2xl lg:text-3xl tracking-[0.2em] font-bold gold-gradient">
+          AURA LUXE
+        </a>
+        <!-- Secret Invisible/Subtle Dot Button on Header -->
+        <button id="secretAdminTrigger" title="" aria-label="Status Indicator"
+          class="w-2.5 h-2.5 rounded-full bg-amber-400/20 hover:bg-amber-400/80 transition-all duration-500 cursor-pointer ml-1 focus:outline-none">
+        </button>
+      </div>
+
+      <!-- Category Navigation -->
+      <nav class="hidden md:flex items-center gap-8 text-sm tracking-widest uppercase text-zinc-400">
+        <button onclick="filterCategory('All')" class="cat-btn text-amber-400 font-semibold transition">All Collections</button>
+        <button onclick="filterCategory('Men')" class="cat-btn hover:text-white transition">Men</button>
+        <button onclick="filterCategory('Women')" class="cat-btn hover:text-white transition">Women</button>
+        <button onclick="filterCategory('Kids')" class="cat-btn hover:text-white transition">Kids</button>
+        <button onclick="filterCategory('Lifestyle')" class="cat-btn hover:text-white transition">Lifestyle</button>
+      </nav>
+
+      <!-- Cart & Quick Search -->
+      <div class="flex items-center gap-5">
+        <button onclick="toggleCart()" class="relative px-5 py-2.5 rounded-full border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500 hover:text-black transition-all duration-300 text-xs uppercase tracking-widest font-semibold">
+          Bag (<span id="cartCount">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 4K HERO SECTION -->
+  <section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+    <div class="max-w-[1600px] mx-auto px-6 lg:px-12 grid lg:grid-cols-12 gap-12 items-center w-full">
+      <div class="lg:col-span-7 space-y-8 hero-stagger">
+        <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-xs tracking-[0.25em] uppercase text-amber-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span>
+          Curated Local Boutiques • Same-Day Delivery
+        </div>
+        <h1 class="font-serif-lux text-5xl sm:text-7xl xl:text-8xl font-bold leading-[1.05] tracking-tight">
+          Neighborhood Luxury, <br/>
+          <span class="gold-gradient">Elevated to 4K.</span>
+        </h1>
+        <p class="text-zinc-400 text-lg sm:text-xl max-w-2xl font-light leading-relaxed">
+          Discover flagship Men’s, Women’s, Kids’ fashion, and artisan lifestyle pieces sourced directly from your city's finest local boutiques.
+        </p>
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="#catalog" class="px-8 py-4 rounded-full bg-gradient-to-r from-amber-300 via-amber-500 to-yellow-600 text-black font-semibold text-sm uppercase tracking-widest hover:scale-105 transition-transform shadow-lg shadow-amber-500/20">
+            Explore Catalog
+          </a>
+          <button onclick="filterCategory('Lifestyle')" class="px-8 py-4 rounded-full border border-white/15 hover:border-amber-400/60 text-sm uppercase tracking-widest transition">
+            Lifestyle Edit
+          </button>
+        </div>
+      </div>
+
+      <!-- 4K Floating Showcase Visual -->
+      <div class="lg:col-span-5 relative hero-image">
+        <div class="relative rounded-3xl overflow-hidden border border-white/15 shadow-2xl aspect-[4/5] group">
+          <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1600&q=95" 
+               alt="Luxury Fashion Editorial" 
+               class="w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-1000" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+          <div class="absolute bottom-6 left-6 right-6 p-5 rounded-2xl bg-black/50 backdrop-blur-xl border border-white/10">
+            <p class="text-xs uppercase tracking-widest text-amber-400">Featured Boutique</p>
+            <p class="text-lg font-semibold mt-1">Autumn / Winter Artisan Drop</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOBILE CATEGORY FILTER BAR -->
+  <div class="md:hidden sticky top-20 z-30 bg-black/80 backdrop-blur-xl border-b border-white/10 px-4 py-3 flex gap-3 overflow-x-auto">
+    <button onclick="filterCategory('All')" class="px-4 py-1.5 rounded-full bg-amber-500/20 text-amber-300 text-xs uppercase tracking-wider whitespace-nowrap">All</button>
+    <button onclick="filterCategory('Men')" class="px-4 py-1.5 rounded-full bg-white/5 text-xs uppercase tracking-wider whitespace-nowrap">Men</button>
+    <button onclick="filterCategory('Women')" class="px-4 py-1.5 rounded-full bg-white/5 text-xs uppercase tracking-wider whitespace-nowrap">Women</button>
+    <button onclick="filterCategory('Kids')" class="px-4 py-1.5 rounded-full bg-white/5 text-xs uppercase tracking-wider whitespace-nowrap">Kids</button>
+    <button onclick="filterCategory('Lifestyle')" class="px-4 py-1.5 rounded-full bg-white/5 text-xs uppercase tracking-wider whitespace-nowrap">Lifestyle</button>
+  </div>
+
+  <!-- PRODUCT CATALOG SECTION -->
+  <section id="catalog" class="max-w-[1600px] mx-auto px-6 lg:px-12 py-24">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+      <div>
+        <p class="text-amber-400 text-xs uppercase tracking-[0.3em] mb-2">Live Local Inventory</p>
+        <h2 id="catalogTitle" class="font-serif-lux text-3xl sm:text-5xl font-bold">All Collections</h2>
+      </div>
+      <div class="relative w-full md:w-80">
+        <input type="text" id="searchInput" oninput="renderProducts()" placeholder="Search product or local shop..." 
+               class="w-full px-5 py-3 rounded-full bg-white/5 border border-white/10 focus:border-amber-400 focus:outline-none text-sm text-white placeholder-zinc-500" />
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+      <!-- Products injected dynamically from MongoDB -->
+    </div>
+  </section>
+
+  <!-- SHOPPING BAG DRAWER -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart()" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+    <div class="absolute right-0 top-0 h-full w-full max-w-md bg-zinc-950 border-l border-white/10 p-8 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between border-b border-white/10 pb-5">
+          <h3 class="font-serif-lux text-2xl gold-gradient font-bold">Your Luxury Bag</h3>
+          <button onclick="toggleCart()" class="text-zinc-400 hover:text-white text-2xl">&times;</button>
+        </div>
+        <div id="cartItems" class="mt-6 space-y-4 max-h-[50vh] overflow-y-auto pr-2"></div>
+      </div>
+
+      <div class="border-t border-white/10 pt-5 space-y-4">
+        <div class="flex justify-between text-lg font-semibold">
+          <span>Total</span>
+          <span id="cartTotal" class="text-amber-400">₹0</span>
+        </div>
+        <input id="custName" type="text" placeholder="Your Full Name" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm" />
+        <input id="custPhone" type="text" placeholder="WhatsApp / Phone Number" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm" />
+        <input id="custAddress" type="text" placeholder="Delivery Address" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm" />
+        <button onclick="checkoutOrder()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-600 text-black font-bold uppercase tracking-widest text-xs hover:opacity-90 transition">
+          Confirm Cash / Express Order
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECRET ADMIN VAULT MODAL -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/90 backdrop-blur-xl p-4 sm:p-8">
+    <div class="max-w-6xl mx-auto bg-zinc-950 border border-amber-500/30 rounded-3xl p-6 sm:p-10 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 pb-6">
+        <div>
+          <span class="text-xs uppercase tracking-[0.3em] text-amber-400">Restricted Access</span>
+          <h2 class="font-serif-lux text-2xl sm:text-3xl font-bold mt-1">Store & Inventory Command Center</h2>
+        </div>
+        <button onclick="closeAdmin()" class="px-4 py-2 rounded-full bg-white/10 hover:bg-red-500/20 hover:text-red-400 text-sm">Exit Vault</button>
+      </div>
+
+      <!-- PIN Unlock Screen -->
+      <div id="adminPinScreen" class="py-16 max-w-md mx-auto text-center space-y-5">
+        <p class="text-zinc-400 text-sm">Enter Master Security PIN to unlock MongoDB Inventory Controls</p>
+        <input type="password" id="adminPinInput" placeholder="••••" class="w-full text-center tracking-[0.5em] text-2xl py-3 rounded-2xl bg-white/5 border border-amber-500/40 focus:outline-none" />
+        <button onclick="verifyAdminPin()" class="w-full py-3.5 rounded-2xl bg-amber-500 text-black font-bold uppercase tracking-widest text-xs">
+          Authenticate
+        </button>
+      </div>
+
+      <!-- Unlocked Admin Dashboard -->
+      <div id="adminDashboard" class="hidden mt-8 space-y-10">
+        <!-- Add New Product Form -->
+        <form id="addProductForm" onsubmit="addProduct(event)" class="grid grid-cols-1 md:grid-cols-3 gap-4 p-6 rounded-2xl bg-white/[0.02] border border-white/10">
+          <h3 class="md:col-span-3 font-semibold text-amber-400 uppercase tracking-wider text-xs">Add New Boutique Product</h3>
+          <input required id="pName" placeholder="Product Title (e.g. Silk Kurta Set)" class="px-4 py-3 rounded-xl bg-black/60 border border-white/10 text-sm" />
+          <input required id="pShop" placeholder="Local Shop Name (e.g. Royal Threads)" class="px-4 py-3 rounded-xl bg-black/60 border border-white/10 text-sm" />
+          <select id="pCategory" class="px-4 py-3 rounded-xl bg-black/60 border border-white/10 text-sm">
+            <option value="Men">Men</option>
+            <option value="Women">Women</option>
+            <option value="Kids">Kids</option>
+            <option value="Lifestyle">Lifestyle</option>
+          </select>
+          <input required id="pPrice" type="number" placeholder="Price (₹)" class="px-4 py-3 rounded-xl bg-black/60 border border-white/10 text-sm" />
+          <input required id="pStock" type="number" placeholder="Stock Quantity" class="px-4 py-3 rounded-xl bg-black/60 border border-white/10 text-sm" />
+          <input required id="pImage" placeholder="4K Image URL (Unsplash / Direct Link)" class="px-4 py-3 rounded-xl bg-black/60 border border-white/10 text-sm" />
+          <input id="pDesc" placeholder="Short luxury description..." class="md:col-span-2 px-4 py-3 rounded-xl bg-black/60 border border-white/10 text-sm" />
+          <button type="submit" class="py-3 rounded-xl bg-amber-500 text-black font-bold uppercase tracking-widest text-xs hover:bg-amber-400 transition">
+            + Publish to Store
+          </button>
+        </form>
+
+        <!-- Inventory Stock Management Table -->
+        <div>
+          <h3 class="font-semibold text-amber-400 uppercase tracking-wider text-xs mb-4">Manage Live Stock & Products</h3>
+          <div class="overflow-x-auto rounded-2xl border border-white/10">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-white/5 text-zinc-400 uppercase text-xs">
+                <tr>
+                  <th class="p-4">Product</th>
+                  <th class="p-4">Local Shop</th>
+                  <th class="p-4">Category</th>
+                  <th class="p-4">Price</th>
+                  <th class="p-4">Stock</th>
+                  <th class="p-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminProductTable" class="divide-y divide-white/10"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Recent Customer Orders -->
+        <div>
+          <h3 class="font-semibold text-amber-400 uppercase tracking-wider text-xs mb-4">Recent Customer Orders</h3>
+          <div id="adminOrdersList" class="grid md:grid-cols-2 gap-4"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let allProducts = [];
+    let currentCategory = 'All';
+    let cart = JSON.parse(localStorage.getItem('aura_cart') || '[]');
+    let adminPin = '';
+
+    // Initialize GSAP 4K Animations
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.from('.hero-stagger > *', { y: 40, opacity: 0, duration: 1, stagger: 0.15, ease: 'power3.out' });
+    gsap.from('.hero-image', { scale: 0.92, opacity: 0, duration: 1.2, ease: 'power3.out' });
+
+    // Secret Header Trigger (Click the subtle dot or triple-click logo)
+    document.getElementById('secretAdminTrigger').addEventListener('click', () => {
+      document.getElementById('adminModal').classList.remove('hidden');
+    });
+    let logoClicks = 0;
+    document.getElementById('brandLogo').addEventListener('click', (e) => {
+      logoClicks++;
+      if (logoClicks === 3) {
+        e.preventDefault();
+        document.getElementById('adminModal').classList.remove('hidden');
+        logoClicks = 0;
+      }
+      setTimeout(() => logoClicks = 0, 1000);
+    });
+
+    function closeAdmin() {
+      document.getElementById('adminModal').classList.add('hidden');
+    }
+
+    async function verifyAdminPin() {
+      adminPin = document.getElementById('adminPinInput').value;
+      const res = await fetch('/api/orders', { headers: { 'x-admin-pin': adminPin } });
+      if (res.ok) {
+        document.getElementById('adminPinScreen').classList.add('hidden');
+        document.getElementById('adminDashboard').classList.remove('hidden');
+        renderAdminTable();
+        loadAdminOrders();
+      } else {
+        alert('Invalid Security PIN');
+      }
+    }
+
+    // Load Products from MongoDB
+    async function fetchProducts() {
+      try {
+        const res = await fetch('/api/products');
+        allProducts = await res.json();
+        renderProducts();
+        if (adminPin) renderAdminTable();
+      } catch (err) {
+        console.error('Failed to load products', err);
+      }
+    }
+
+    function filterCategory(cat) {
+      currentCategory = cat;
+      document.getElementById('catalogTitle').innerText = cat === 'All' ? 'All Collections' : `${cat} Collection`;
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      const filtered = allProducts.filter(p => {
+        const matchCat = currentCategory === 'All' || p.category === currentCategory;
+        const matchSearch = p.name.toLowerCase().includes(search) || p.shopName.toLowerCase().includes(search);
+        return matchCat && matchSearch;
+      });
+
+      const grid = document.getElementById('productGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-20 text-zinc-500">No items found in this collection yet. Use the Secret Admin Button to add products!</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between group">
+          <div class="relative aspect-[4/5] overflow-hidden bg-zinc-900">
+            <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md text-[10px] uppercase tracking-widest text-amber-300 border border-white/10">
+              ${p.shopName}
+            </span>
+            ${p.stock <= 0 ? `<div class="absolute inset-0 bg-black/70 flex items-center justify-center font-bold uppercase tracking-widest text-red-400">Sold Out</div>` : ''}
+          </div>
+          <div class="p-6 space-y-3">
+            <div class="flex justify-between items-start gap-2">
+              <div>
+                <p class="text-[11px] uppercase tracking-widest text-zinc-400">${p.category}</p>
+                <h3 class="font-semibold text-lg leading-snug">${p.name}</h3>
+              </div>
+              <span class="text-amber-400 font-bold text-lg">₹${p.price}</span>
+            </div>
+            <p class="text-xs text-zinc-400 line-clamp-2">${p.description || 'Authentic local boutique piece.'}</p>
+            <div class="pt-2 flex items-center justify-between">
+              <span class="text-xs text-zinc-500">${p.stock} in stock</span>
+              <button ${p.stock <= 0 ? 'disabled' : ''} onclick='addToCart(${JSON.stringify(p)})' 
+                class="px-5 py-2.5 rounded-full bg-white text-black hover:bg-amber-400 disabled:opacity-30 text-xs font-bold uppercase tracking-wider transition">
+                Add to Bag
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Admin Actions
+    async function addProduct(e) {
+      e.preventDefault();
+      const body = {
+        name: document.getElementById('pName').value,
+        shopName: document.getElementById('pShop').value,
+        category: document.getElementById('pCategory').value,
+        price: Number(document.getElementById('pPrice').value),
+        stock: Number(document.getElementById('pStock').value),
+        image: document.getElementById('pImage').value,
+        description: document.getElementById('pDesc').value
+      };
+
+      const res = await fetch('/api/products', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-admin-pin': adminPin },
+        body: JSON.stringify(body)
+      });
+
+      if (res.ok) {
+        e.target.reset();
+        fetchProducts();
+        alert('Product saved to MongoDB!');
+      }
+    }
+
+    async function updateStock(id, newStock) {
+      await fetch(`/api/products/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'x-admin-pin': adminPin },
+        body: JSON.stringify({ stock: Number(newStock) })
+      });
+      fetchProducts();
+    }
+
+    async function deleteProduct(id) {
+      if (!confirm('Delete this product permanently?')) return;
+      await fetch(`/api/products/${id}`, {
+        method: 'DELETE',
+        headers: { 'x-admin-pin': adminPin }
+      });
+      fetchProducts();
+    }
+
+    function renderAdminTable() {
+      const tbody = document.getElementById('adminProductTable');
+      tbody.innerHTML = allProducts.map(p => `
+        <tr>
+          <td class="p-4 font-medium">${p.name}</td>
+          <td class="p-4 text-zinc-400">${p.shopName}</td>
+          <td class="p-4">${p.category}</td>
+          <td class="p-4 text-amber-400">₹${p.price}</td>
+          <td class="p-4">
+            <input type="number" value="${p.stock}" onchange="updateStock('${p._id}', this.value)" 
+              class="w-20 px-2 py-1 rounded bg-white/10 border border-white/10 text-center" />
+          </td>
+          <td class="p-4 text-right">
+            <button onclick="deleteProduct('${p._id}')" class="text-red-400 hover:underline text-xs">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function loadAdminOrders() {
+      const res = await fetch('/api/orders', { headers: { 'x-admin-pin': adminPin } });
+      const orders = await res.json();
+      document.getElementById('adminOrdersList').innerHTML = orders.map(o => `
+        <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1 text-xs">
+          <div class="flex justify-between font-bold text-amber-400">
+            <span>${o.customerName} (${o.phone})</span>
+            <span>₹${o.totalAmount}</span>
+          </div>
+          <p class="text-zinc-400">${o.address}</p>
+          <p class="text-zinc-300 pt-1">Items: ${o.items.map(i => `${i.name} x${i.qty}`).join(', ')}</p>
+        </div>
+      `).join('');
+    }
+
+    // Cart & Checkout
+    function toggleCart() {
+      document.getElementById('cartDrawer').classList.toggle('hidden');
+      renderCart();
+    }
+
+    function addToCart(product) {
+      const existing = cart.find(i => i._id === product._id);
+      if (existing) {
+        if (existing.qty < product.stock) existing.qty++;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      saveCart();
+      toggleCart();
+    }
+
+    function saveCart() {
+      localStorage.setItem('aura_cart', JSON.stringify(cart));
+      document.getElementById('cartCount').innerText = cart.reduce((acc, i) => acc + i.qty, 0);
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartItems');
+      let total = 0;
+      container.innerHTML = cart.map((item, idx) => {
+        total += item.price * item.qty;
+        return `
+          <div class="flex items-center justify-between bg-white/5 p-3 rounded-xl">
+            <div>
+              <p class="font-medium text-sm">${item.name}</p>
+              <p class="text-xs text-zinc-400">₹${item.price} × ${item.qty} (${item.shopName})</p>
+            </div>
+            <button onclick="removeCart(${idx})" class="text-xs text-red-400">Remove</button>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('cartTotal').innerText = `₹${total}`;
+    }
+
+    function removeCart(idx) {
+      cart.splice(idx, 1);
+      saveCart();
+      renderCart();
+    }
+
+    async function checkoutOrder() {
+      if (cart.length === 0) return alert('Your bag is empty.');
+      const customerName = document.getElementById('custName').value;
+      const phone = document.getElementById('custPhone').value;
+      const address = document.getElementById('custAddress').value;
+      if (!customerName || !phone || !address) return alert('Please fill all delivery details.');
+
+      const totalAmount = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+      const res = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ customerName, phone, address, items: cart, totalAmount })
+      });
+
+      if (res.ok) {
+        cart = [];
+        saveCart();
+        toggleCart();
+        fetchProducts();
+        alert('Order confirmed! Local shop stock has been updated.');
+      }
+    }
+
+    saveCart();
+    fetchProducts();
+  </script>
+</body>
+</html>
