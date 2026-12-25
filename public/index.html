@@ -3,315 +3,344 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AURA LUXE | Same-Day Local Fashion & Lifestyle Store</title>
+  <title>AURA LUXE | Local Boutiques • Same-Day COD</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --gold: #d4af37;
-      --bg-dark: #060608;
-    }
     body {
-      background-color: var(--bg-dark);
+      background-color: #08080b;
       color: #f4f4f6;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      overflow-x: hidden;
     }
     .font-serif-lux { font-family: 'Cinzel', serif; }
-    .ambient-bg {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background:
-        radial-gradient(circle at 12% 18%, rgba(212, 175, 55, 0.08), transparent 42%),
-        radial-gradient(circle at 88% 80%, rgba(16, 185, 129, 0.06), transparent 45%),
-        #060608;
-    }
-    .glass-card {
-      background: rgba(255, 255, 255, 0.025);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
-    }
-    .glass-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(212, 175, 55, 0.45);
-      box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.85), 0 0 25px rgba(212, 175, 55, 0.12);
-    }
-    .gold-gradient {
-      background: linear-gradient(135deg, #fff6d6 0%, #d4af37 50%, #aa821c 100%);
+    .gold-text {
+      background: linear-gradient(135deg, #fff3c4 0%, #d4af37 50%, #9c7414 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
+    .glass-panel {
+      background: rgba(20, 20, 26, 0.78);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .product-card {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(212, 175, 55, 0.5);
+      box-shadow: 0 20px 40px -15px rgba(0,0,0,0.85), 0 0 25px rgba(212,175,55,0.1);
+    }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #060608; }
-    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 9999px; }
+    ::-webkit-scrollbar-track { background: #08080b; }
+    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 999px; }
     ::-webkit-scrollbar-thumb:hover { background: #d4af37; }
   </style>
 </head>
-<body>
-  <div class="ambient-bg"></div>
+<body class="antialiased">
 
-  <!-- TOP PROMO STRIP (FLIPKART / AMAZON STYLE TRUST BAR) -->
-  <div class="bg-gradient-to-r from-amber-500/20 via-emerald-500/15 to-amber-500/20 border-b border-white/10 text-[11px] sm:text-xs py-2 px-4 text-center tracking-wider uppercase font-medium text-amber-200">
-    ⚡ Guaranteed Same-Day Local Delivery • 💵 100% Cash on Delivery (COD) Only • 🏪 Authentic Nearby Boutiques
+  <!-- TOP SERVICE ASSURANCE BAR -->
+  <div class="bg-gradient-to-r from-amber-500/15 via-amber-400/20 to-amber-500/15 border-b border-amber-500/20 text-[11px] uppercase tracking-[0.2em] text-amber-200 py-2 px-4 text-center">
+    ⚡ Guaranteed Same-Day Local Delivery • 💵 100% Cash on Delivery (COD) Only • 🏪 Authentic Nearby Stores
   </div>
 
-  <!-- MAIN NAVIGATION HEADER -->
-  <header class="sticky top-0 w-full z-40 border-b border-white/10 bg-black/75 backdrop-blur-2xl">
-    <div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 h-20 flex items-center justify-between gap-4">
+  <!-- AMAZON/FLIPKART STYLE STICKY HEADER -->
+  <header class="sticky top-0 z-40 bg-[#0b0b0f]/90 backdrop-blur-2xl border-b border-white/10">
+    <div class="max-w-[1650px] mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-4">
       
-      <!-- Brand Logo + SECRET ADMIN TRIGGER -->
-      <div class="flex items-center gap-2 select-none shrink-0">
-        <a href="#" id="brandLogo" class="font-serif-lux text-xl sm:text-2xl lg:text-3xl tracking-[0.18em] font-bold gold-gradient">
+      <!-- Brand + Secret Header Trigger -->
+      <div class="flex items-center gap-2 shrink-0 select-none">
+        <a href="#" id="brandLogo" class="font-serif-lux text-xl sm:text-3xl font-bold tracking-[0.18em] gold-text">
           AURA LUXE
         </a>
-        <!-- Secret Subtle Header Trigger -->
-        <button id="secretAdminTrigger" aria-label="System Node"
-          class="w-2.5 h-2.5 rounded-full bg-amber-400/25 hover:bg-amber-400 transition-all duration-300 cursor-pointer ml-1 focus:outline-none">
+        <!-- Secret Subtle Header Dot Button -->
+        <button id="secretAdminTrigger" aria-label="System Status"
+          class="w-2.5 h-2.5 rounded-full bg-amber-400/25 hover:bg-amber-400 transition-all duration-300 cursor-pointer ml-1">
         </button>
       </div>
 
-      <!-- Amazon/Flipkart Style Live Search Bar -->
-      <div class="hidden md:flex flex-1 max-w-xl mx-6 relative">
-        <input type="text" id="desktopSearch" oninput="syncSearch(this.value)"
-          placeholder="Search Men, Women, Kids, Lifestyle or Local Shop name..."
-          class="w-full pl-5 pr-12 py-2.5 rounded-full bg-white/5 border border-white/15 focus:border-amber-400 focus:outline-none text-sm text-white placeholder-zinc-400" />
-        <span class="absolute right-4 top-2.5 text-zinc-400 text-sm">🔍</span>
+      <!-- Global Search Bar -->
+      <div class="flex-1 max-w-2xl hidden md:flex items-center bg-white/5 border border-white/15 rounded-full px-4 py-2 focus-within:border-amber-400 transition">
+        <svg class="w-4 h-4 text-zinc-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input type="text" id="globalSearch" oninput="applyFilters()" placeholder="Search products, fabrics, colors, or nearby shops..."
+          class="w-full bg-transparent text-sm text-white placeholder-zinc-500 focus:outline-none" />
       </div>
 
-      <!-- Category Links & Cart -->
-      <div class="flex items-center gap-4 lg:gap-7">
-        <nav class="hidden xl:flex items-center gap-6 text-xs tracking-widest uppercase text-zinc-300">
-          <button onclick="filterCategory('All')" class="hover:text-amber-400 transition">All</button>
-          <button onclick="filterCategory('Men')" class="hover:text-amber-400 transition">Men</button>
-          <button onclick="filterCategory('Women')" class="hover:text-amber-400 transition">Women</button>
-          <button onclick="filterCategory('Kids')" class="hover:text-amber-400 transition">Kids</button>
-          <button onclick="filterCategory('Lifestyle')" class="hover:text-amber-400 transition">Lifestyle</button>
-        </nav>
-
-        <button onclick="toggleCart()"
-          class="relative flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-400 to-yellow-600 text-black font-bold text-xs uppercase tracking-widest hover:scale-105 transition shadow-lg shadow-amber-500/20">
-          <span>🛍️ Bag</span>
+      <!-- Quick Category Tabs + Cart -->
+      <div class="flex items-center gap-3 sm:gap-5">
+        <button onclick="toggleMobileFilters()" class="lg:hidden px-3.5 py-2 rounded-full border border-white/15 text-xs uppercase tracking-wider">
+          Filters
+        </button>
+        <button onclick="toggleCart()" class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-amber-500 hover:bg-amber-400 text-black font-bold text-xs uppercase tracking-widest transition shadow-lg shadow-amber-500/20">
+          <span>Bag</span>
           <span id="cartCount" class="px-2 py-0.5 rounded-full bg-black text-amber-400 text-[11px]">0</span>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Search + Category Strip -->
-    <div class="md:hidden px-4 pb-3 space-y-2.5 border-t border-white/5 pt-2.5">
-      <input type="text" id="mobileSearch" oninput="syncSearch(this.value)"
-        placeholder="Search fashion, lifestyle or nearby shops..."
-        class="w-full px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white focus:outline-none focus:border-amber-400" />
-      <div class="flex gap-2 overflow-x-auto pb-1">
-        <button onclick="filterCategory('All')" class="px-3.5 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs whitespace-nowrap">All</button>
-        <button onclick="filterCategory('Men')" class="px-3.5 py-1 rounded-full bg-white/5 text-xs whitespace-nowrap">Men</button>
-        <button onclick="filterCategory('Women')" class="px-3.5 py-1 rounded-full bg-white/5 text-xs whitespace-nowrap">Women</button>
-        <button onclick="filterCategory('Kids')" class="px-3.5 py-1 rounded-full bg-white/5 text-xs whitespace-nowrap">Kids</button>
-        <button onclick="filterCategory('Lifestyle')" class="px-3.5 py-1 rounded-full bg-white/5 text-xs whitespace-nowrap">Lifestyle</button>
+    <!-- Category Sub-Navigation -->
+    <div class="border-t border-white/5 bg-black/40 px-4 sm:px-8 py-2.5 overflow-x-auto">
+      <div class="max-w-[1650px] mx-auto flex items-center gap-6 text-xs uppercase tracking-widest whitespace-nowrap">
+        <button onclick="selectCategory('All')" class="cat-pill text-amber-400 font-bold">All Categories</button>
+        <button onclick="selectCategory('Men')" class="cat-pill text-zinc-400 hover:text-white">Men's Fashion</button>
+        <button onclick="selectCategory('Women')" class="cat-pill text-zinc-400 hover:text-white">Women's Fashion</button>
+        <button onclick="selectCategory('Kids')" class="cat-pill text-zinc-400 hover:text-white">Kids' Wear</button>
+        <button onclick="selectCategory('Lifestyle')" class="cat-pill text-zinc-400 hover:text-white">Lifestyle & Accessories</button>
       </div>
     </div>
   </header>
 
-  <!-- 4K HERO SECTION -->
-  <section class="relative py-16 lg:py-24 overflow-hidden border-b border-white/5">
-    <div class="max-w-[1600px] mx-auto px-6 lg:px-12 grid lg:grid-cols-12 gap-12 items-center">
-      <div class="lg:col-span-7 space-y-6 hero-stagger">
-        <div class="inline-flex flex-wrap items-center gap-3 px-4 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-xs tracking-widest uppercase text-emerald-300">
+  <!-- COMPACT 4K HERO BANNER -->
+  <section class="relative overflow-hidden border-b border-white/10 bg-gradient-to-br from-[#12121a] via-[#09090d] to-[#141008]">
+    <div class="max-w-[1650px] mx-auto px-4 sm:px-8 py-12 lg:py-16 grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-5 hero-anim">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-medium">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-          Order Today, Delivered Today • Pay Cash at Doorstep
+          Local Store Live Stock • Delivered Today via COD
         </div>
-        <h1 class="font-serif-lux text-4xl sm:text-6xl xl:text-7xl font-bold leading-[1.08]">
-          Your City's Best Shops, <br/>
-          <span class="gold-gradient">Delivered Same-Day.</span>
+        <h1 class="font-serif-lux text-3xl sm:text-5xl xl:text-6xl font-bold leading-tight">
+          Your City’s Finest Boutiques, <span class="gold-text">Delivered Today.</span>
         </h1>
-        <p class="text-zinc-400 text-base sm:text-lg max-w-2xl font-light leading-relaxed">
-          Shop real-time live inventory from verified neighborhood boutiques across Men’s, Women’s, Kids’ fashion & premium lifestyle. Zero advance payment—100% Cash on Delivery.
+        <p class="text-zinc-400 text-sm sm:text-base max-w-2xl">
+          Shop verified real-time inventory from neighborhood fashion & lifestyle stores. Zero advance payment—pay Cash on Delivery at your doorstep the very same day.
         </p>
-        <div class="flex flex-wrap gap-4 pt-2">
-          <a href="#catalog" class="px-8 py-4 rounded-full bg-gradient-to-r from-amber-300 via-amber-500 to-yellow-600 text-black font-bold text-xs uppercase tracking-widest hover:scale-105 transition shadow-xl shadow-amber-500/20">
-            Shop Live Inventory
-          </a>
-          <div class="flex items-center gap-6 px-4 text-xs text-zinc-300">
-            <div><span class="block text-amber-400 font-bold text-base">Same-Day</span> Express Dispatch</div>
-            <div class="h-8 w-px bg-white/10"></div>
-            <div><span class="block text-emerald-400 font-bold text-base">100% COD</span> Pay on Delivery</div>
-          </div>
+      </div>
+      <div class="lg:col-span-5 grid grid-cols-3 gap-3 hero-anim">
+        <div class="glass-panel p-4 rounded-2xl text-center">
+          <p class="text-amber-400 font-bold text-xl sm:text-2xl">Same-Day</p>
+          <p class="text-[11px] text-zinc-400 uppercase tracking-wider mt-1">Express Dispatch</p>
+        </div>
+        <div class="glass-panel p-4 rounded-2xl text-center">
+          <p class="text-emerald-400 font-bold text-xl sm:text-2xl">100% COD</p>
+          <p class="text-[11px] text-zinc-400 uppercase tracking-wider mt-1">Pay at Doorstep</p>
+        </div>
+        <div class="glass-panel p-4 rounded-2xl text-center">
+          <p class="text-white font-bold text-xl sm:text-2xl">Live Stock</p>
+          <p class="text-[11px] text-zinc-400 uppercase tracking-wider mt-1">Real Store Sync</p>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="lg:col-span-5 hero-image">
-        <div class="relative rounded-3xl overflow-hidden border border-white/15 shadow-2xl aspect-[16/11] lg:aspect-[4/3] group">
-          <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=95"
-               alt="Luxury Boutique Store"
-               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000" />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
-          <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between p-4 rounded-2xl bg-black/60 backdrop-blur-xl border border-white/10">
-            <div>
-              <p class="text-[11px] uppercase tracking-widest text-amber-400">Live Stock Sync</p>
-              <p class="text-sm font-semibold">Direct From Local Partner Showrooms</p>
+  <!-- MAIN MARKETPLACE LAYOUT (LEFT SIDEBAR FILTERS + RIGHT SORT & GRID) -->
+  <main class="max-w-[1650px] mx-auto px-4 sm:px-8 py-10">
+    <div class="flex flex-col lg:flex-row gap-8">
+
+      <!-- LEFT SIDEBAR: AMAZON/FLIPKART MULTI-FACET FILTERS -->
+      <aside id="filterSidebar" class="hidden lg:block w-full lg:w-72 shrink-0 space-y-6">
+        <div class="glass-panel rounded-2xl p-6 space-y-6 sticky top-36">
+          <div class="flex items-center justify-between border-b border-white/10 pb-3">
+            <h2 class="font-bold uppercase tracking-widest text-xs text-amber-400">Filters</h2>
+            <button onclick="resetFilters()" class="text-xs text-zinc-400 hover:text-white underline">Clear All</button>
+          </div>
+
+          <!-- Availability Filter -->
+          <div>
+            <label class="flex items-center gap-2.5 text-sm cursor-pointer">
+              <input type="checkbox" id="filterInStock" onchange="applyFilters()" class="accent-amber-500 w-4 h-4 rounded" />
+              <span>Exclude Out of Stock</span>
+            </label>
+          </div>
+
+          <!-- Max Price Range -->
+          <div class="space-y-2">
+            <div class="flex justify-between text-xs uppercase tracking-wider text-zinc-400">
+              <span>Max Price</span>
+              <span id="priceRangeVal" class="text-amber-400 font-bold">₹25,000</span>
             </div>
-            <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">COD Ready</span>
+            <input type="range" id="filterMaxPrice" min="200" max="25000" step="100" value="25000"
+              oninput="document.getElementById('priceRangeVal').innerText='₹'+this.value; applyFilters()"
+              class="w-full accent-amber-500 cursor-pointer" />
           </div>
+
+          <!-- Dynamic Size Filter -->
+          <div class="space-y-2">
+            <h3 class="text-xs uppercase tracking-wider text-zinc-400 font-semibold">Size</h3>
+            <div id="sizeFilterList" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Dynamic Color Filter -->
+          <div class="space-y-2">
+            <h3 class="text-xs uppercase tracking-wider text-zinc-400 font-semibold">Color</h3>
+            <select id="filterColor" onchange="applyFilters()" class="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/15 text-xs focus:border-amber-400 focus:outline-none">
+              <option value="All">All Colors</option>
+            </select>
+          </div>
+
+          <!-- Dynamic Fabric Filter -->
+          <div class="space-y-2">
+            <h3 class="text-xs uppercase tracking-wider text-zinc-400 font-semibold">Fabric / Material</h3>
+            <select id="filterFabric" onchange="applyFilters()" class="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/15 text-xs focus:border-amber-400 focus:outline-none">
+              <option value="All">All Fabrics</option>
+            </select>
+          </div>
+
+          <!-- Dynamic Local Shop Filter -->
+          <div class="space-y-2">
+            <h3 class="text-xs uppercase tracking-wider text-zinc-400 font-semibold">Local Store</h3>
+            <select id="filterShop" onchange="applyFilters()" class="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/15 text-xs focus:border-amber-400 focus:outline-none">
+              <option value="All">All Nearby Stores</option>
+            </select>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT CONTENT: SORT BAR + PRODUCT CATALOG -->
+      <div class="flex-1 space-y-6">
+        <!-- Mobile Search -->
+        <div class="md:hidden">
+          <input type="text" id="mobileSearch" oninput="document.getElementById('globalSearch').value=this.value; applyFilters()"
+            placeholder="Search products, fabric, shop..." class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-sm" />
+        </div>
+
+        <!-- Top Sort & Results Header -->
+        <div class="glass-panel rounded-2xl px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 id="activeCategoryHeading" class="font-bold text-lg">All Collections</h2>
+            <p id="resultCount" class="text-xs text-zinc-400">Showing 0 products</p>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <label class="text-xs text-zinc-400 uppercase tracking-wider">Sort By:</label>
+            <select id="sortSelect" onchange="applyFilters()" class="px-4 py-2 rounded-xl bg-black/70 border border-white/15 text-xs font-medium text-white focus:border-amber-400 focus:outline-none">
+              <option value="newest">Newest Arrivals</option>
+              <option value="priceLow">Price: Low to High</option>
+              <option value="priceHigh">Price: High to Low</option>
+              <option value="rating">Customer Rating (4★ & Above)</option>
+              <option value="stockHigh">Availability: Highest Stock</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-6">
+          <!-- Populated dynamically from MongoDB -->
         </div>
       </div>
     </div>
-  </section>
+  </main>
 
-  <!-- CATALOG SECTION -->
-  <section id="catalog" class="max-w-[1600px] mx-auto px-6 lg:px-12 py-16">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
-      <div>
-        <p class="text-amber-400 text-xs uppercase tracking-[0.25em] mb-1">Real-Time Local Storefront</p>
-        <h2 id="catalogTitle" class="font-serif-lux text-3xl sm:text-4xl font-bold">All Collections</h2>
-      </div>
-      <div class="flex flex-wrap gap-2">
-        <button onclick="filterCategory('All')" class="px-4 py-2 rounded-full bg-white/5 hover:bg-amber-500 hover:text-black text-xs font-semibold uppercase tracking-wider transition">All</button>
-        <button onclick="filterCategory('Men')" class="px-4 py-2 rounded-full bg-white/5 hover:bg-amber-500 hover:text-black text-xs font-semibold uppercase tracking-wider transition">Men</button>
-        <button onclick="filterCategory('Women')" class="px-4 py-2 rounded-full bg-white/5 hover:bg-amber-500 hover:text-black text-xs font-semibold uppercase tracking-wider transition">Women</button>
-        <button onclick="filterCategory('Kids')" class="px-4 py-2 rounded-full bg-white/5 hover:bg-amber-500 hover:text-black text-xs font-semibold uppercase tracking-wider transition">Kids</button>
-        <button onclick="filterCategory('Lifestyle')" class="px-4 py-2 rounded-full bg-white/5 hover:bg-amber-500 hover:text-black text-xs font-semibold uppercase tracking-wider transition">Lifestyle</button>
-      </div>
-    </div>
-
-    <!-- Product Grid -->
-    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7"></div>
-  </section>
-
-  <!-- PRODUCT DETAILS & CUSTOMER REVIEWS MODAL (FLIPKART / AMAZON STYLE) -->
-  <div id="productModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/85 backdrop-blur-xl p-4 sm:p-8">
-    <div class="max-w-5xl mx-auto bg-zinc-950 border border-white/15 rounded-3xl overflow-hidden shadow-2xl">
-      <div class="flex justify-between items-center px-6 py-4 border-b border-white/10 bg-white/[0.02]">
-        <span class="text-xs uppercase tracking-widest text-amber-400 font-semibold">Product Details & Verified Customer Reviews</span>
+  <!-- PRODUCT DETAIL & CUSTOMER REVIEWS MODAL (AMAZON/FLIPKART STYLE) -->
+  <div id="productDetailModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/85 backdrop-blur-xl p-4 sm:p-8">
+    <div class="max-w-5xl mx-auto bg-[#111116] border border-white/15 rounded-3xl overflow-hidden shadow-2xl">
+      <div class="flex justify-between items-center px-6 py-4 border-b border-white/10">
+        <span id="modalShopBadge" class="text-xs uppercase tracking-widest text-amber-400 font-semibold">Store Name</span>
         <button onclick="closeProductModal()" class="text-zinc-400 hover:text-white text-2xl leading-none">&times;</button>
       </div>
-      <div id="productModalContent" class="p-6 sm:p-8"></div>
+      <div id="productDetailBody" class="p-6 sm:p-8"></div>
     </div>
   </div>
 
-  <!-- SAME-DAY COD SHOPPING BAG DRAWER -->
+  <!-- SAME-DAY COD CHECKOUT BAG DRAWER -->
   <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
-    <div onclick="toggleCart()" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
-    <div class="absolute right-0 top-0 h-full w-full max-w-md bg-zinc-950 border-l border-white/10 p-6 sm:p-8 flex flex-col justify-between overflow-y-auto">
+    <div onclick="toggleCart()" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+    <div class="absolute right-0 top-0 h-full w-full max-w-md bg-[#0e0e13] border-l border-white/10 p-6 sm:p-8 flex flex-col justify-between overflow-y-auto">
       <div>
         <div class="flex items-center justify-between border-b border-white/10 pb-4">
           <div>
-            <h3 class="font-serif-lux text-xl gold-gradient font-bold">Express Checkout</h3>
-            <p class="text-[11px] text-emerald-400 uppercase tracking-wider mt-0.5">⚡ Same-Day Delivery • 💵 Cash on Delivery Only</p>
+            <h3 class="font-serif-lux text-xl gold-text font-bold">Same-Day COD Bag</h3>
+            <p class="text-[11px] text-emerald-400 mt-0.5">⚡ Delivered Today • Cash on Delivery Only</p>
           </div>
           <button onclick="toggleCart()" class="text-zinc-400 hover:text-white text-2xl">&times;</button>
         </div>
-
         <div id="cartItems" class="mt-5 space-y-3 max-h-[38vh] overflow-y-auto pr-1"></div>
       </div>
 
-      <div class="border-t border-white/10 pt-4 space-y-3 mt-4">
-        <div class="bg-white/5 p-3.5 rounded-2xl space-y-1.5 text-xs">
-          <div class="flex justify-between text-zinc-400">
-            <span>Delivery Mode</span>
-            <span class="text-amber-300 font-semibold">Same-Day Express (FREE)</span>
-          </div>
-          <div class="flex justify-between text-zinc-400">
-            <span>Payment Method</span>
-            <span class="text-emerald-400 font-semibold">Cash on Delivery (COD)</span>
-          </div>
-          <div class="flex justify-between text-base font-bold pt-2 border-t border-white/10">
-            <span>Payable at Doorstep</span>
-            <span id="cartTotal" class="text-amber-400">₹0</span>
-          </div>
+      <div class="border-t border-white/10 pt-5 space-y-3 mt-4">
+        <div class="flex justify-between items-center text-base font-bold">
+          <span>Payable on Delivery (COD)</span>
+          <span id="cartTotal" class="text-amber-400 text-xl">₹0</span>
         </div>
-
         <input id="custName" type="text" placeholder="Full Name *" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm focus:border-amber-400 focus:outline-none" />
-        <input id="custPhone" type="tel" placeholder="10-Digit Mobile / WhatsApp Number *" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm focus:border-amber-400 focus:outline-none" />
-        <input id="custAddress" type="text" placeholder="Complete House / Flat / Street Address *" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm focus:border-amber-400 focus:outline-none" />
-        <input id="custLandmark" type="text" placeholder="Nearby Landmark (Optional)" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm focus:border-amber-400 focus:outline-none" />
-
-        <button onclick="checkoutOrder()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 text-black font-extrabold uppercase tracking-widest text-xs hover:opacity-95 transition shadow-lg shadow-emerald-500/20">
+        <input id="custPhone" type="tel" placeholder="10-Digit Mobile Number *" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm focus:border-amber-400 focus:outline-none" />
+        <input id="custAddress" type="text" placeholder="House No, Street, Colony *" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm focus:border-amber-400 focus:outline-none" />
+        <input id="custLandmark" type="text" placeholder="Nearby Landmark (for fast same-day delivery)" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm focus:border-amber-400 focus:outline-none" />
+        <button onclick="checkoutOrder()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-600 text-black font-bold uppercase tracking-widest text-xs hover:opacity-95 transition shadow-lg shadow-amber-500/20">
           Place Same-Day COD Order
         </button>
       </div>
     </div>
   </div>
 
-  <!-- SECRET ADMIN VAULT MODAL (PHOTO UPLOAD + INVENTORY + ORDERS) -->
+  <!-- SECRET ADMIN COMMAND CENTER MODAL -->
   <div id="adminModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/95 backdrop-blur-2xl p-4 sm:p-8">
-    <div class="max-w-7xl mx-auto bg-zinc-950 border border-amber-500/30 rounded-3xl p-6 sm:p-10 shadow-2xl">
-      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6">
+    <div class="max-w-7xl mx-auto bg-[#0f0f14] border border-amber-500/30 rounded-3xl p-6 sm:p-10 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 pb-5">
         <div>
-          <span class="text-xs uppercase tracking-[0.3em] text-amber-400">Merchant & Inventory Control</span>
-          <h2 class="font-serif-lux text-2xl sm:text-3xl font-bold mt-1">Admin Store Manager</h2>
+          <span class="text-xs uppercase tracking-[0.25em] text-amber-400">Merchant & Inventory Portal</span>
+          <h2 class="font-serif-lux text-2xl sm:text-3xl font-bold mt-1">Store Catalog, Stock & COD Orders</h2>
         </div>
-        <button onclick="closeAdmin()" class="px-5 py-2 rounded-full bg-white/10 hover:bg-red-500/20 hover:text-red-400 text-xs uppercase tracking-wider font-semibold">Exit Admin</button>
+        <button onclick="closeAdmin()" class="px-4 py-2 rounded-full bg-white/10 hover:bg-red-500/20 hover:text-red-400 text-xs uppercase tracking-wider">Exit Admin</button>
       </div>
 
-      <!-- PIN Unlock Screen -->
-      <div id="adminPinScreen" class="py-16 max-w-md mx-auto text-center space-y-5">
-        <p class="text-zinc-400 text-sm">Enter Master Security PIN to manage Products, Photos & Stock</p>
+      <!-- Security PIN Screen -->
+      <div id="adminPinScreen" class="py-16 max-w-sm mx-auto text-center space-y-5">
+        <p class="text-zinc-400 text-sm">Enter Master Admin PIN</p>
         <input type="password" id="adminPinInput" placeholder="••••" class="w-full text-center tracking-[0.5em] text-2xl py-3 rounded-2xl bg-white/5 border border-amber-500/40 focus:outline-none" />
         <button onclick="verifyAdminPin()" class="w-full py-3.5 rounded-2xl bg-amber-500 text-black font-bold uppercase tracking-widest text-xs">
-          Unlock Control Panel
+          Unlock Inventory System
         </button>
       </div>
 
       <!-- Unlocked Admin Dashboard -->
       <div id="adminDashboard" class="hidden mt-8 space-y-12">
         
-        <!-- ADD NEW PRODUCT WITH DIRECT PHOTO UPLOAD -->
-        <form id="addProductForm" onsubmit="addProduct(event)" class="grid grid-cols-1 md:grid-cols-3 gap-5 p-6 rounded-2xl bg-white/[0.02] border border-white/10">
-          <div class="md:col-span-3 flex items-center justify-between">
-            <h3 class="font-semibold text-amber-400 uppercase tracking-wider text-xs">+ Add New Boutique Product</h3>
-            <span class="text-[11px] text-zinc-400">Upload high-res photo from phone/PC</span>
+        <!-- ADD PRODUCT WITH PHOTO UPLOAD & GRANULAR SPECS -->
+        <form id="addProductForm" onsubmit="addProduct(event)" class="p-6 rounded-2xl bg-white/[0.02] border border-white/10 space-y-5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-amber-400 uppercase tracking-wider text-xs">1. Add New Product with Photo & Specifications</h3>
+            <span class="text-xs text-zinc-400">All fields sync live with Customer Filters</span>
           </div>
 
-          <input required id="pName" placeholder="Product Name (e.g. Men's Linen Blazer)" class="px-4 py-3 rounded-xl bg-black/70 border border-white/10 text-sm" />
-          <input required id="pShop" placeholder="Local Shop Name (e.g. Fashion Hub)" class="px-4 py-3 rounded-xl bg-black/70 border border-white/10 text-sm" />
-          <select id="pCategory" class="px-4 py-3 rounded-xl bg-black/70 border border-white/10 text-sm">
-            <option value="Men">Men</option>
-            <option value="Women">Women</option>
-            <option value="Kids">Kids</option>
-            <option value="Lifestyle">Lifestyle</option>
-          </select>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <input required id="pName" placeholder="Product Title (e.g. Slim Fit Linen Shirt)" class="px-4 py-3 rounded-xl bg-black/70 border border-white/10 text-sm" />
+            <input required id="pShop" placeholder="Local Shop Name (e.g. FabIndia Local)" class="px-4 py-3 rounded-xl bg-black/70 border border-white/10 text-sm" />
+            <select id="pCategory" class="px-4 py-3 rounded-xl bg-black/70 border border-white/10 text-sm">
+              <option value="Men">Men</option>
+              <option value="Women">Women</option>
+              <option value="Kids">Kids</option>
+              <option value="Lifestyle">Lifestyle</option>
+            </select>
+            <input required id="pSizes" placeholder="Sizes (comma separated: S, M, L, XL)" class="px-4 py-3 rounded-xl bg-black/70 border border-white/10 text-sm" />
+            
+            <input required id="pColor" placeholder="Color (e.g. Navy Blue, Beige)" class="px-4 py-3 rounded-xl bg-black/70 border border-white/10 text-sm" />
+            <input required id="pFabric" placeholder="Fabric / Material (e.g. Pure Cotton, Silk)" class="px-4 py-3 rounded-xl bg-black/70 border border-white/10 text-sm" />
+            <input required id="pMRP" type="number" placeholder="MRP ₹ (e.g. 2499)" class="px-4 py-3 rounded-xl bg-black/70 border border-white/10 text-sm" />
+            <input required id="pPrice" type="number" placeholder="Selling Price ₹ (e.g. 1499)" class="px-4 py-3 rounded-xl bg-black/70 border border-white/10 text-sm" />
+            
+            <input required id="pStock" type="number" placeholder="Actual Stock Qty (e.g. 15)" class="px-4 py-3 rounded-xl bg-black/70 border border-white/10 text-sm" />
+            
+            <!-- Direct Device Photo Upload -->
+            <div class="md:col-span-2 flex items-center gap-3 px-4 py-2 rounded-xl bg-black/70 border border-dashed border-amber-500/40">
+              <label class="cursor-pointer flex-1 text-xs text-amber-300 font-medium">
+                <span>📸 Upload Product Photo from Device</span>
+                <input type="file" id="pPhotoFile" accept="image/*" onchange="handleImageUpload(event)" class="hidden" />
+              </label>
+              <img id="photoPreview" class="w-10 h-10 rounded-lg object-cover hidden border border-white/20" />
+            </div>
 
-          <input required id="pMrp" type="number" placeholder="Original MRP (₹) e.g. 2999" class="px-4 py-3 rounded-xl bg-black/70 border border-white/10 text-sm" />
-          <input required id="pPrice" type="number" placeholder="Selling Price (₹) e.g. 1799" class="px-4 py-3 rounded-xl bg-black/70 border border-white/10 text-sm" />
-          <input required id="pStock" type="number" min="0" placeholder="Actual Available Stock Qty" class="px-4 py-3 rounded-xl bg-black/70 border border-white/10 text-sm" />
-
-          <!-- Photo File Upload + Live Preview -->
-          <div class="md:col-span-2 flex flex-col sm:flex-row items-center gap-4 p-3 rounded-xl bg-black/70 border border-dashed border-amber-500/40">
-            <label class="cursor-pointer px-4 py-2.5 rounded-lg bg-amber-500/20 text-amber-300 hover:bg-amber-500 hover:text-black text-xs font-bold uppercase tracking-wider transition shrink-0">
-              📷 Upload Product Photo
-              <input type="file" id="pPhotoFile" accept="image/*" onchange="handleImageUpload(event)" class="hidden" />
-            </label>
-            <span id="uploadFileName" class="text-xs text-zinc-400 truncate">No photo chosen yet (JPG, PNG, WEBP)</span>
-            <img id="photoPreview" class="hidden w-14 h-14 rounded-lg object-cover border border-white/20 ml-auto" />
+            <button type="submit" class="py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-bold uppercase tracking-widest text-xs transition">
+              + Publish Product
+            </button>
           </div>
-
-          <input id="pImageUrl" placeholder="Or paste Image URL (optional)" class="px-4 py-3 rounded-xl bg-black/70 border border-white/10 text-sm" />
-
-          <textarea id="pDesc" rows="2" placeholder="Product highlights, fabric, size info..." class="md:col-span-2 px-4 py-3 rounded-xl bg-black/70 border border-white/10 text-sm"></textarea>
-          <button type="submit" id="publishBtn" class="py-3 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-600 text-black font-extrabold uppercase tracking-widest text-xs hover:opacity-90 transition">
-            Publish Product Live
-          </button>
+          <input id="pDesc" placeholder="Detailed product description, wash care & fit notes..." class="w-full px-4 py-3 rounded-xl bg-black/70 border border-white/10 text-sm" />
         </form>
 
-        <!-- LIVE INVENTORY MANAGEMENT TABLE -->
+        <!-- LIVE INVENTORY STOCK MANAGEMENT TABLE -->
         <div>
-          <div class="flex items-center justify-between mb-4">
-            <h3 class="font-semibold text-amber-400 uppercase tracking-wider text-xs">Live Inventory & Stock Controller</h3>
-            <span class="text-xs text-zinc-400">Changes update customer storefront immediately</span>
-          </div>
+          <h3 class="font-bold text-amber-400 uppercase tracking-wider text-xs mb-4">2. Live Inventory Management (Updates Customer Availability Instantly)</h3>
           <div class="overflow-x-auto rounded-2xl border border-white/10">
-            <table class="w-full text-left text-sm">
-              <thead class="bg-white/5 text-zinc-400 uppercase text-xs">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-white/5 text-zinc-400 uppercase text-[11px]">
                 <tr>
-                  <th class="p-4">Photo</th>
-                  <th class="p-4">Product & Shop</th>
-                  <th class="p-4">Category</th>
+                  <th class="p-4">Photo & Product</th>
+                  <th class="p-4">Shop & Category</th>
+                  <th class="p-4">Specs (Size / Color / Fabric)</th>
                   <th class="p-4">Price / MRP</th>
                   <th class="p-4">Actual Stock</th>
-                  <th class="p-4">Status</th>
                   <th class="p-4 text-right">Actions</th>
                 </tr>
               </thead>
@@ -322,7 +351,7 @@
 
         <!-- SAME-DAY COD ORDERS MANAGEMENT -->
         <div>
-          <h3 class="font-semibold text-emerald-400 uppercase tracking-wider text-xs mb-4">Same-Day COD Orders</h3>
+          <h3 class="font-bold text-amber-400 uppercase tracking-wider text-xs mb-4">3. Same-Day Cash on Delivery (COD) Orders</h3>
           <div id="adminOrdersList" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </div>
       </div>
@@ -331,33 +360,60 @@
 
   <script>
     let allProducts = [];
-    let currentCategory = 'All';
-    let searchQuery = '';
-    let cart = JSON.parse(localStorage.getItem('aura_cart') || '[]');
+    let selectedCategory = 'All';
+    let selectedSizeFilter = 'All';
+    let cart = JSON.parse(localStorage.getItem('aura_cod_cart') || '[]');
     let adminPin = '';
-    let uploadedBase64Image = '';
+    let uploadedImageBase64 = '';
 
-    // 4K Hero Entrance Animation
-    gsap.from('.hero-stagger > *', { y: 30, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out' });
-    gsap.from('.hero-image', { scale: 0.95, opacity: 0, duration: 1, ease: 'power3.out' });
+    gsap.from('.hero-anim', { y: 25, opacity: 0, duration: 0.8, stagger: 0.12, ease: 'power3.out' });
 
-    // Secret Header Trigger (Subtle gold dot OR triple-click on brand name)
+    // Secret Header Trigger (Dot click or Triple-Click Logo)
     document.getElementById('secretAdminTrigger').addEventListener('click', () => {
       document.getElementById('adminModal').classList.remove('hidden');
     });
-    let logoClicks = 0;
+    let clickCount = 0;
     document.getElementById('brandLogo').addEventListener('click', (e) => {
-      logoClicks++;
-      if (logoClicks === 3) {
+      clickCount++;
+      if (clickCount === 3) {
         e.preventDefault();
         document.getElementById('adminModal').classList.remove('hidden');
-        logoClicks = 0;
+        clickCount = 0;
       }
-      setTimeout(() => logoClicks = 0, 1000);
+      setTimeout(() => clickCount = 0, 900);
     });
 
     function closeAdmin() {
       document.getElementById('adminModal').classList.add('hidden');
+    }
+
+    function toggleMobileFilters() {
+      document.getElementById('filterSidebar').classList.toggle('hidden');
+    }
+
+    // Compress & Convert Uploaded Photo to High-Res Base64 for MongoDB Storage
+    function handleImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const MAX_WIDTH = 1200; // Crisp 4K-ready product detail width
+          const scaleSize = MAX_WIDTH / img.width;
+          canvas.width = img.width > MAX_WIDTH ? MAX_WIDTH : img.width;
+          canvas.height = img.width > MAX_WIDTH ? img.height * scaleSize : img.height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          uploadedImageBase64 = canvas.toDataURL('image/jpeg', 0.85);
+          const preview = document.getElementById('photoPreview');
+          preview.src = uploadedImageBase64;
+          preview.classList.remove('hidden');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
     }
 
     async function verifyAdminPin() {
@@ -369,244 +425,287 @@
         renderAdminTable();
         loadAdminOrders();
       } else {
-        alert('Incorrect Security PIN');
+        alert('Incorrect Master PIN');
       }
     }
 
-    // Client-side High-Quality Image Compression & Base64 Conversion for Direct Upload
-    function handleImageUpload(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      document.getElementById('uploadFileName').innerText = file.name;
-
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          const canvas = document.createElement('canvas');
-          const MAX_WIDTH = 1200; // Crisp HD/4K-ready product detail without bloating DB
-          const scale = Math.min(1, MAX_WIDTH / img.width);
-          canvas.width = img.width * scale;
-          canvas.height = img.height * scale;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          uploadedBase64Image = canvas.toDataURL('image/jpeg', 0.88);
-
-          const preview = document.getElementById('photoPreview');
-          preview.src = uploadedBase64Image;
-          preview.classList.remove('hidden');
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    // Fetch Live Products from MongoDB
     async function fetchProducts() {
-      try {
-        const res = await fetch('/api/products');
-        allProducts = await res.json();
-        renderProducts();
-        if (adminPin) renderAdminTable();
-      } catch (err) {
-        console.error('Error loading products:', err);
-      }
+      const res = await fetch('/api/products');
+      allProducts = await res.json();
+      populateDynamicFilters();
+      applyFilters();
+      if (adminPin) renderAdminTable();
     }
 
-    function syncSearch(val) {
-      searchQuery = val.toLowerCase();
-      document.getElementById('desktopSearch').value = val;
-      document.getElementById('mobileSearch').value = val;
-      renderProducts();
-    }
+    // Build Dynamic Filter Options from Actual Product Data (Sizes, Colors, Fabrics, Shops)
+    function populateDynamicFilters() {
+      const sizesSet = new Set();
+      const colorsSet = new Set();
+      const fabricsSet = new Set();
+      const shopsSet = new Set();
 
-    function filterCategory(cat) {
-      currentCategory = cat;
-      document.getElementById('catalogTitle').innerText = cat === 'All' ? 'All Collections' : `${cat} Collection`;
-      renderProducts();
-    }
-
-    function getAverageRating(reviews = []) {
-      if (!reviews.length) return { avg: 'New', count: 0 };
-      const sum = reviews.reduce((acc, r) => acc + r.rating, 0);
-      return { avg: (sum / reviews.length).toFixed(1), count: reviews.length };
-    }
-
-    // Render Flipkart/Amazon Style Product Cards with Real-Time Stock & Ratings
-    function renderProducts() {
-      const filtered = allProducts.filter(p => {
-        const matchCat = currentCategory === 'All' || p.category === currentCategory;
-        const matchSearch = p.name.toLowerCase().includes(searchQuery) ||
-                            p.shopName.toLowerCase().includes(searchQuery) ||
-                            p.category.toLowerCase().includes(searchQuery);
-        return matchCat && matchSearch;
+      allProducts.forEach(p => {
+        (p.sizes || []).forEach(s => sizesSet.add(s.trim()));
+        if (p.color) colorsSet.add(p.color.trim());
+        if (p.fabric) fabricsSet.add(p.fabric.trim());
+        if (p.shopName) shopsSet.add(p.shopName.trim());
       });
 
+      const sizeContainer = document.getElementById('sizeFilterList');
+      sizeContainer.innerHTML = ['All', ...sizesSet].map(sz => `
+        <button onclick="setSizeFilter('${sz}')" 
+          class="px-3 py-1 rounded-lg text-xs border ${selectedSizeFilter === sz ? 'bg-amber-500 text-black border-amber-500 font-bold' : 'border-white/15 text-zinc-300 hover:border-amber-400'}">
+          ${sz}
+        </button>
+      `).join('');
+
+      fillSelect('filterColor', 'All Colors', colorsSet);
+      fillSelect('filterFabric', 'All Fabrics', fabricsSet);
+      fillSelect('filterShop', 'All Nearby Stores', shopsSet);
+    }
+
+    function fillSelect(id, defaultLabel, set) {
+      const el = document.getElementById(id);
+      const prev = el.value;
+      el.innerHTML = `<option value="All">${defaultLabel}</option>` +
+        [...set].map(v => `<option value="${v}">${v}</option>`).join('');
+      if ([...set].includes(prev)) el.value = prev;
+    }
+
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      document.getElementById('activeCategoryHeading').innerText = cat === 'All' ? 'All Collections' : `${cat} Collection`;
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        btn.classList.remove('text-amber-400', 'font-bold');
+        btn.classList.add('text-zinc-400');
+      });
+      event.target.classList.add('text-amber-400', 'font-bold');
+      applyFilters();
+    }
+
+    function setSizeFilter(sz) {
+      selectedSizeFilter = sz;
+      populateDynamicFilters();
+      applyFilters();
+    }
+
+    function resetFilters() {
+      selectedCategory = 'All';
+      selectedSizeFilter = 'All';
+      document.getElementById('globalSearch').value = '';
+      document.getElementById('filterInStock').checked = false;
+      document.getElementById('filterMaxPrice').value = 25000;
+      document.getElementById('priceRangeVal').innerText = '₹25,000';
+      document.getElementById('filterColor').value = 'All';
+      document.getElementById('filterFabric').value = 'All';
+      document.getElementById('filterShop').value = 'All';
+      document.getElementById('sortSelect').value = 'newest';
+      populateDynamicFilters();
+      applyFilters();
+    }
+
+    // Master Multi-Facet Filter & Sort Engine
+    function applyFilters() {
+      const query = document.getElementById('globalSearch').value.toLowerCase();
+      const inStockOnly = document.getElementById('filterInStock').checked;
+      const maxPrice = Number(document.getElementById('filterMaxPrice').value);
+      const color = document.getElementById('filterColor').value;
+      const fabric = document.getElementById('filterFabric').value;
+      const shop = document.getElementById('filterShop').value;
+      const sortBy = document.getElementById('sortSelect').value;
+
+      let filtered = allProducts.filter(p => {
+        if (selectedCategory !== 'All' && p.category !== selectedCategory) return false;
+        if (inStockOnly && p.stock <= 0) return false;
+        if (p.price > maxPrice) return false;
+        if (selectedSizeFilter !== 'All' && !(p.sizes || []).includes(selectedSizeFilter)) return false;
+        if (color !== 'All' && p.color !== color) return false;
+        if (fabric !== 'All' && p.fabric !== fabric) return false;
+        if (shop !== 'All' && p.shopName !== shop) return false;
+        if (query) {
+          const hay = `${p.name} ${p.shopName} ${p.color} ${p.fabric} ${p.category}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      // Sorting
+      if (sortBy === 'priceLow') filtered.sort((a, b) => a.price - b.price);
+      else if (sortBy === 'priceHigh') filtered.sort((a, b) => b.price - a.price);
+      else if (sortBy === 'rating') filtered.sort((a, b) => (b.avgRating || 0) - (a.avgRating || 0));
+      else if (sortBy === 'stockHigh') filtered.sort((a, b) => b.stock - a.stock);
+
+      document.getElementById('resultCount').innerText = `Showing ${filtered.length} product${filtered.length === 1 ? '' : 's'}`;
+      renderProductGrid(filtered);
+    }
+
+    function renderProductGrid(products) {
       const grid = document.getElementById('productGrid');
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full text-center py-20 text-zinc-500">No products match your search. Open the Secret Admin Panel to upload products!</div>`;
+      if (products.length === 0) {
+        grid.innerHTML = `<div class="col-span-full glass-panel rounded-3xl p-16 text-center text-zinc-400">No products match your selected filters. Try clearing filters or adding inventory via the Admin panel.</div>`;
         return;
       }
 
-      grid.innerHTML = filtered.map(p => {
-        const ratingInfo = getAverageRating(p.reviews);
-        const discount = p.mrp && p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
+      grid.innerHTML = products.map(p => {
+        const discount = p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
         const stockBadge = p.stock <= 0
-          ? `<span class="text-xs font-bold text-red-400">Out of Stock</span>`
+          ? `<span class="text-red-400 font-semibold text-xs">Out of Stock</span>`
           : p.stock <= 5
-            ? `<span class="text-xs font-bold text-amber-400 animate-pulse">Hurry! Only ${p.stock} left in stock</span>`
-            : `<span class="text-xs font-medium text-emerald-400">In Stock (${p.stock} units available)</span>`;
+            ? `<span class="text-amber-400 font-semibold text-xs">Only ${p.stock} left in stock!</span>`
+            : `<span class="text-emerald-400 text-xs">In Stock (${p.stock} available)</span>`;
 
         return `
-          <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between group">
-            <div>
-              <!-- Clickable Photo Opens Product Details & Reviews -->
-              <div onclick="openProductModal('${p._id}')" class="relative aspect-[4/5] overflow-hidden bg-zinc-900 cursor-pointer">
-                <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-                
-                <!-- Shop Name Pill -->
-                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-black/75 backdrop-blur-md text-[10px] uppercase tracking-widest text-amber-300 border border-white/10">
-                  🏪 ${p.shopName}
-                </span>
-
-                <!-- Flipkart/Amazon Style Rating Pill -->
-                <span class="absolute bottom-3.5 left-3.5 px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold flex items-center gap-1 shadow-lg">
-                  ${ratingInfo.avg} ★ <span class="font-normal text-[10px] opacity-90">(${ratingInfo.count})</span>
-                </span>
-
-                ${p.stock <= 0 ? `<div class="absolute inset-0 bg-black/75 flex items-center justify-center font-bold uppercase tracking-widest text-red-400 text-sm">Sold Out</div>` : ''}
-              </div>
-
-              <div class="p-5 space-y-2.5">
-                <div class="flex items-center justify-between text-[11px] uppercase tracking-wider text-zinc-400">
-                  <span>${p.category}</span>
-                  <span class="text-emerald-400 font-semibold">⚡ Same-Day • COD</span>
-                </div>
-
-                <h3 onclick="openProductModal('${p._id}')" class="font-semibold text-base sm:text-lg leading-snug hover:text-amber-300 cursor-pointer line-clamp-1">
-                  ${p.name}
-                </h3>
-
-                <!-- Price + MRP + % Off -->
-                <div class="flex items-baseline gap-2.5">
-                  <span class="text-xl font-bold text-white">₹${p.price}</span>
-                  ${p.mrp > p.price ? `<span class="text-xs text-zinc-500 line-through">₹${p.mrp}</span>` : ''}
-                  ${discount > 0 ? `<span class="text-xs font-bold text-emerald-400">${discount}% OFF</span>` : ''}
-                </div>
-
-                <!-- Actual Live Stock Indicator -->
-                <div>${stockBadge}</div>
-              </div>
+          <div class="product-card rounded-2xl overflow-hidden flex flex-col justify-between">
+            <div onclick="openProductModal('${p._id}')" class="cursor-pointer relative aspect-[4/5] bg-zinc-900 overflow-hidden group">
+              <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-black/80 backdrop-blur-md text-[10px] uppercase tracking-wider text-amber-300 border border-white/10">
+                ${p.shopName}
+              </span>
+              ${discount > 0 ? `<span class="absolute top-3 right-3 px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold">${discount}% OFF</span>` : ''}
             </div>
 
-            <div class="px-5 pb-5 pt-1 flex gap-2">
-              <button onclick="openProductModal('${p._id}')" class="px-3.5 py-2.5 rounded-xl border border-white/15 hover:border-amber-400 text-xs font-semibold transition">
-                Reviews (${ratingInfo.count})
-              </button>
-              <button ${p.stock <= 0 ? 'disabled' : ''} onclick="addToCartById('${p._id}')"
-                class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-600 text-black disabled:opacity-30 text-xs font-extrabold uppercase tracking-wider hover:opacity-90 transition">
-                ${p.stock <= 0 ? 'Out of Stock' : '+ Add to Bag'}
-              </button>
+            <div class="p-4 space-y-2.5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-[11px] text-zinc-400">
+                  <span>${p.fabric} • ${p.color}</span>
+                  <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-bold">
+                    ★ ${p.avgRating || 'New'} (${(p.reviews || []).length})
+                  </span>
+                </div>
+                <h3 onclick="openProductModal('${p._id}')" class="cursor-pointer font-semibold text-base mt-1 hover:text-amber-400 transition line-clamp-1">${p.name}</h3>
+                
+                <!-- Price Row -->
+                <div class="flex items-baseline gap-2 mt-1">
+                  <span class="text-lg font-bold text-white">₹${p.price}</span>
+                  ${p.mrp > p.price ? `<span class="text-xs text-zinc-500 line-through">₹${p.mrp}</span>` : ''}
+                </div>
+
+                <!-- Sizes Pill Preview -->
+                <div class="flex flex-wrap gap-1 mt-2">
+                  ${(p.sizes || []).map(s => `<span class="px-2 py-0.5 text-[10px] rounded bg-white/5 border border-white/10 text-zinc-300">${s}</span>`).join('')}
+                </div>
+              </div>
+
+              <div class="pt-2 border-t border-white/10 space-y-2">
+                <div class="flex items-center justify-between">
+                  ${stockBadge}
+                  <span class="text-[10px] text-zinc-400">Same-Day COD</span>
+                </div>
+                <button onclick="openProductModal('${p._id}')" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-amber-500 hover:text-black font-semibold text-xs uppercase tracking-wider transition">
+                  Select Size & Buy / Review
+                </button>
+              </div>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    // Product Quick-View & Customer Review Submission Modal
-    function openProductModal(id) {
-      const p = allProducts.find(item => item._id === id);
+    // Open Amazon/Flipkart Style Product Detail & Reviews Modal
+    function openProductModal(productId) {
+      const p = allProducts.find(item => item._id === productId);
       if (!p) return;
-      const ratingInfo = getAverageRating(p.reviews);
-      const discount = p.mrp && p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
+      document.getElementById('modalShopBadge').innerText = `Sold by Local Store: ${p.shopName}`;
+      
+      const sizesOptions = (p.sizes && p.sizes.length ? p.sizes : ['Standard'])
+        .map(s => `<option value="${s}">${s}</option>`).join('');
 
-      document.getElementById('productModalContent').innerHTML = `
+      const reviewsHtml = (p.reviews || []).length === 0
+        ? `<p class="text-xs text-zinc-500">No customer reviews yet. Be the first to review this item!</p>`
+        : p.reviews.map(r => `
+          <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 space-y-1">
+            <div class="flex justify-between items-center text-xs">
+              <span class="font-bold text-white">${r.reviewerName}</span>
+              <span class="text-amber-400 font-bold">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span>
+            </div>
+            <p class="text-xs text-zinc-300">${r.comment}</p>
+          </div>
+        `).join('');
+
+      document.getElementById('productDetailBody').innerHTML = `
         <div class="grid md:grid-cols-12 gap-8">
           <div class="md:col-span-5">
             <img src="${p.image}" class="w-full rounded-2xl object-cover aspect-[4/5] border border-white/10" />
           </div>
           <div class="md:col-span-7 space-y-5">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 text-xs font-semibold">🏪 Sold by ${p.shopName}</span>
-              <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-semibold">⚡ Same-Day Delivery</span>
-              <span class="px-3 py-1 rounded-full bg-white/10 text-zinc-200 text-xs font-semibold">💵 Cash on Delivery</span>
-            </div>
-
-            <h2 class="text-2xl sm:text-3xl font-bold">${p.name}</h2>
-
-            <div class="flex items-center gap-3">
-              <span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-sm font-bold">${ratingInfo.avg} ★</span>
-              <span class="text-sm text-zinc-400">${ratingInfo.count} Verified Customer Ratings</span>
-            </div>
-
-            <div class="flex items-baseline gap-3">
-              <span class="text-3xl font-bold text-amber-400">₹${p.price}</span>
-              ${p.mrp > p.price ? `<span class="text-base text-zinc-500 line-through">₹${p.mrp}</span>` : ''}
-              ${discount > 0 ? `<span class="text-sm font-bold text-emerald-400">${discount}% off</span>` : ''}
-            </div>
-
-            <p class="text-sm text-zinc-300 leading-relaxed">${p.description || 'Authentic lifestyle & fashion piece from our local partner store.'}</p>
-
-            <div class="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between">
-              <div>
-                <p class="text-xs text-zinc-400 uppercase">Live Store Stock</p>
-                <p class="text-base font-bold ${p.stock > 0 ? 'text-emerald-400' : 'text-red-400'}">
-                  ${p.stock > 0 ? `${p.stock} Units Available Now` : 'Currently Out of Stock'}
-                </p>
+            <div>
+              <span class="text-xs uppercase tracking-widest text-zinc-400">${p.category} • ${p.fabric} • ${p.color}</span>
+              <h2 class="text-2xl sm:text-3xl font-bold mt-1">${p.name}</h2>
+              <div class="flex items-center gap-3 mt-2">
+                <span class="px-2.5 py-1 rounded bg-emerald-600 text-white text-xs font-bold">★ ${p.avgRating || 'No Ratings Yet'}</span>
+                <span class="text-xs text-zinc-400">${(p.reviews || []).length} Verified Reviews</span>
               </div>
-              <button ${p.stock <= 0 ? 'disabled' : ''} onclick="addToCartById('${p._id}'); closeProductModal();"
-                class="px-6 py-3 rounded-xl bg-amber-500 text-black font-bold uppercase tracking-wider text-xs disabled:opacity-30">
-                Order Now (COD)
-              </button>
             </div>
 
-            <!-- Write a Customer Review Form -->
-            <form onsubmit="submitReview(event, '${p._id}')" class="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-3">
-              <h4 class="text-xs font-bold uppercase tracking-wider text-amber-400">Rate & Review This Product</h4>
-              <div class="grid sm:grid-cols-2 gap-3">
-                <input required id="revName" placeholder="Your Name" class="px-3.5 py-2 rounded-xl bg-black/60 border border-white/10 text-xs" />
-                <select id="revRating" class="px-3.5 py-2 rounded-xl bg-black/60 border border-white/10 text-xs text-amber-300 font-semibold">
-                  <option value="5">★★★★★ (5 - Excellent)</option>
-                  <option value="4">★★★★☆ (4 - Very Good)</option>
-                  <option value="3">★★★☆☆ (3 - Good)</option>
-                  <option value="2">★★☆☆☆ (2 - Fair)</option>
-                  <option value="1">★☆☆☆☆ (1 - Poor)</option>
+            <div class="flex items-baseline gap-3 border-y border-white/10 py-4">
+              <span class="text-3xl font-bold text-amber-400">₹${p.price}</span>
+              ${p.mrp > p.price ? `<span class="text-sm text-zinc-500 line-through">MRP ₹${p.mrp}</span>` : ''}
+              <span class="text-xs text-emerald-400 ml-auto font-semibold">
+                ${p.stock > 0 ? `In Stock (${p.stock} units available)` : 'Currently Out of Stock'}
+              </span>
+            </div>
+
+            <p class="text-sm text-zinc-300 leading-relaxed">${p.description || 'Premium lifestyle product sourced from your neighborhood boutique with Same-Day Cash on Delivery.'}</p>
+
+            <!-- Size Selector & Add to COD Bag -->
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <div>
+                <label class="block text-[11px] uppercase text-zinc-400 mb-1">Select Size</label>
+                <select id="modalSizeSelect" class="px-4 py-2.5 rounded-xl bg-black border border-white/20 text-sm">
+                  ${sizesOptions}
                 </select>
               </div>
-              <textarea required id="revComment" rows="2" placeholder="Share your experience about quality, fitting & same-day delivery..." class="w-full px-3.5 py-2 rounded-xl bg-black/60 border border-white/10 text-xs"></textarea>
-              <button type="submit" class="px-5 py-2 rounded-xl bg-white text-black font-bold text-xs uppercase tracking-wider hover:bg-amber-400 transition">
-                Submit Review
+              <button ${p.stock <= 0 ? 'disabled' : ''} onclick="addToCartFromModal('${p._id}')"
+                class="flex-1 mt-5 py-3 px-6 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-30 text-black font-bold uppercase tracking-widest text-xs transition">
+                ${p.stock > 0 ? 'Add to Same-Day COD Bag' : 'Out of Stock'}
               </button>
-            </form>
+            </div>
 
-            <!-- Customer Reviews List -->
-            <div class="space-y-3 max-h-56 overflow-y-auto pr-1">
-              <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-400">Customer Reviews (${p.reviews?.length || 0})</h4>
-              ${(p.reviews && p.reviews.length > 0) ? p.reviews.map(r => `
-                <div class="p-3.5 rounded-xl bg-white/5 border border-white/5 space-y-1">
-                  <div class="flex items-center justify-between">
-                    <span class="font-semibold text-xs text-white">${r.customerName} <span class="text-emerald-400 text-[10px]">✔ Verified</span></span>
-                    <span class="px-2 py-0.5 rounded bg-emerald-600/30 text-emerald-300 text-[11px] font-bold">${r.rating} ★</span>
-                  </div>
-                  <p class="text-xs text-zinc-300">${r.comment}</p>
-                </div>
-              `).join('') : `<p class="text-xs text-zinc-500">No reviews yet. Be the first to review this product!</p>`}
+            <div class="grid grid-cols-2 gap-3 text-xs bg-white/5 p-3.5 rounded-xl border border-white/10">
+              <div>⚡ <strong>Same-Day Delivery:</strong> Order before 7 PM</div>
+              <div>💵 <strong>Payment Mode:</strong> Cash on Delivery Only</div>
+            </div>
+
+            <!-- Customer Reviews Section -->
+            <div class="pt-4 border-t border-white/10 space-y-4">
+              <h3 class="font-bold text-sm uppercase tracking-wider text-amber-400">Customer Ratings & Reviews</h3>
+              
+              <!-- Submit Review Form -->
+              <form onsubmit="submitReview(event, '${p._id}')" class="grid sm:grid-cols-12 gap-2">
+                <input required id="revName" placeholder="Your Name" class="sm:col-span-4 px-3 py-2 rounded-xl bg-black/70 border border-white/15 text-xs" />
+                <select id="revRating" class="sm:col-span-3 px-3 py-2 rounded-xl bg-black/70 border border-white/15 text-xs">
+                  <option value="5">5 ★ Excellent</option>
+                  <option value="4">4 ★ Very Good</option>
+                  <option value="3">3 ★ Good</option>
+                  <option value="2">2 ★ Fair</option>
+                  <option value="1">1 ★ Poor</option>
+                </select>
+                <input required id="revComment" placeholder="Write your feedback..." class="sm:col-span-5 px-3 py-2 rounded-xl bg-black/70 border border-white/15 text-xs" />
+                <button type="submit" class="sm:col-span-12 py-2 rounded-xl bg-white/10 hover:bg-amber-500 hover:text-black text-xs font-bold uppercase tracking-wider transition">
+                  Submit Review
+                </button>
+              </form>
+
+              <div class="space-y-2 max-h-48 overflow-y-auto pr-1">
+                ${reviewsHtml}
+              </div>
             </div>
           </div>
         </div>
       `;
-      document.getElementById('productModal').classList.remove('hidden');
+
+      document.getElementById('productDetailModal').classList.remove('hidden');
     }
 
     function closeProductModal() {
-      document.getElementById('productModal').classList.add('hidden');
+      document.getElementById('productDetailModal').classList.add('hidden');
     }
 
     async function submitReview(e, productId) {
       e.preventDefault();
       const body = {
-        customerName: document.getElementById('revName').value,
-        rating: Number(document.getElementById('revRating').value),
+        reviewerName: document.getElementById('revName').value,
+        rating: document.getElementById('revRating').value,
         comment: document.getElementById('revComment').value
       };
       const res = await fetch(`/api/products/${productId}/reviews`, {
@@ -620,189 +719,65 @@
       }
     }
 
-    // Admin: Add Product with Uploaded Image
-    async function addProduct(e) {
-      e.preventDefault();
-      const finalImage = uploadedBase64Image || document.getElementById('pImageUrl').value.trim();
-      if (!finalImage) return alert('Please upload a product photo or enter an image URL.');
+    // Cart & Strict Stock Check
+    function addToCartFromModal(productId) {
+      const product = allProducts.find(p => p._id === productId);
+      const selectedSize = document.getElementById('modalSizeSelect').value;
+      const existing = cart.find(i => i.productId === productId && i.selectedSize === selectedSize);
+      const totalQtyInCart = cart.filter(i => i.productId === productId).reduce((s, i) => s + i.qty, 0);
 
-      const btn = document.getElementById('publishBtn');
-      btn.innerText = 'Publishing...';
-      btn.disabled = true;
-
-      const body = {
-        name: document.getElementById('pName').value,
-        shopName: document.getElementById('pShop').value,
-        category: document.getElementById('pCategory').value,
-        mrp: Number(document.getElementById('pMrp').value),
-        price: Number(document.getElementById('pPrice').value),
-        stock: Number(document.getElementById('pStock').value),
-        image: finalImage,
-        description: document.getElementById('pDesc').value
-      };
-
-      const res = await fetch('/api/products', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-admin-pin': adminPin },
-        body: JSON.stringify(body)
-      });
-
-      btn.innerText = 'Publish Product Live';
-      btn.disabled = false;
-
-      if (res.ok) {
-        e.target.reset();
-        uploadedBase64Image = '';
-        document.getElementById('photoPreview').classList.add('hidden');
-        document.getElementById('uploadFileName').innerText = 'No photo chosen yet';
-        await fetchProducts();
-        alert('✅ Product & Photo saved permanently to MongoDB!');
-      } else {
-        alert('Error saving product. Check image size or connection.');
+      if (totalQtyInCart + 1 > product.stock) {
+        return alert(`Sorry! Only ${product.stock} units available in store inventory.`);
       }
+
+      if (existing) {
+        existing.qty++;
+      } else {
+        cart.push({
+          productId: product._id,
+          name: product.name,
+          shopName: product.shopName,
+          selectedSize,
+          color: product.color,
+          price: product.price,
+          qty: 1
+        });
+      }
+      saveCart();
+      closeProductModal();
+      toggleCart();
     }
 
-    async function updateStock(id, newStock) {
-      const stockVal = Math.max(0, Number(newStock));
-      await fetch(`/api/products/${id}`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json', 'x-admin-pin': adminPin },
-        body: JSON.stringify({ stock: stockVal })
-      });
-      fetchProducts();
-    }
-
-    async function deleteProduct(id) {
-      if (!confirm('Remove this product from store permanently?')) return;
-      await fetch(`/api/products/${id}`, {
-        method: 'DELETE',
-        headers: { 'x-admin-pin': adminPin }
-      });
-      fetchProducts();
-    }
-
-    function renderAdminTable() {
-      const tbody = document.getElementById('adminProductTable');
-      tbody.innerHTML = allProducts.map(p => `
-        <tr>
-          <td class="p-3"><img src="${p.image}" class="w-12 h-14 object-cover rounded-lg border border-white/10" /></td>
-          <td class="p-3">
-            <p class="font-semibold text-white">${p.name}</p>
-            <p class="text-xs text-amber-400">🏪 ${p.shopName}</p>
-          </td>
-          <td class="p-3 text-xs">${p.category}</td>
-          <td class="p-3">
-            <span class="font-bold text-white">₹${p.price}</span>
-            <span class="block text-[11px] text-zinc-500 line-through">₹${p.mrp || p.price}</span>
-          </td>
-          <td class="p-3">
-            <div class="flex items-center gap-1.5">
-              <button onclick="updateStock('${p._id}', ${p.stock - 1})" class="w-7 h-7 rounded bg-white/10 hover:bg-white/20 font-bold">-</button>
-              <input type="number" min="0" value="${p.stock}" onchange="updateStock('${p._id}', this.value)"
-                class="w-16 py-1 rounded bg-black border border-white/15 text-center font-bold" />
-              <button onclick="updateStock('${p._id}', ${p.stock + 1})" class="w-7 h-7 rounded bg-white/10 hover:bg-white/20 font-bold">+</button>
-            </div>
-          </td>
-          <td class="p-3">
-            ${p.stock > 0
-              ? `<span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-semibold">Active (${p.stock})</span>`
-              : `<span class="px-2.5 py-1 rounded-full bg-red-500/15 text-red-400 text-xs font-semibold">Out of Stock</span>`}
-          </td>
-          <td class="p-3 text-right">
-            <button onclick="deleteProduct('${p._id}')" class="px-3 py-1.5 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white text-xs transition">Delete</button>
-          </td>
-        </tr>
-      `).join('');
-    }
-
-    async function loadAdminOrders() {
-      const res = await fetch('/api/orders', { headers: { 'x-admin-pin': adminPin } });
-      const orders = await res.json();
-      document.getElementById('adminOrdersList').innerHTML = orders.map(o => `
-        <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2 text-xs">
-          <div class="flex justify-between items-center">
-            <span class="font-bold text-amber-400">${o.orderId || 'ORDER'} • ₹${o.totalAmount} (COD)</span>
-            <select onchange="updateOrderStatus('${o._id}', this.value)" class="px-2 py-1 rounded bg-black border border-white/15 text-emerald-300 text-[11px]">
-              <option ${o.status === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
-              <option ${o.status === 'Out for Same-Day Delivery' ? 'selected' : ''}>Out for Same-Day Delivery</option>
-              <option ${o.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
-              <option ${o.status === 'Cancelled' ? 'selected' : ''}>Cancelled</option>
-            </select>
-          </div>
-          <p class="font-semibold text-white">${o.customerName} • 📞 ${o.phone}</p>
-          <p class="text-zinc-400">📍 ${o.address} ${o.landmark ? '(' + o.landmark + ')' : ''}</p>
-          <div class="pt-1 border-t border-white/10 text-zinc-300">
-            ${o.items.map(i => `<div>• ${i.name} (${i.shopName}) × ${i.qty}</div>`).join('')}
-          </div>
-        </div>
-      `).join('');
-    }
-
-    async function updateOrderStatus(id, status) {
-      await fetch(`/api/orders/${id}`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json', 'x-admin-pin': adminPin },
-        body: JSON.stringify({ status })
-      });
-    }
-
-    // Shopping Bag with Real-Time Stock Limit Enforcement
     function toggleCart() {
       document.getElementById('cartDrawer').classList.toggle('hidden');
       renderCart();
     }
 
-    function addToCartById(id) {
-      const product = allProducts.find(p => p._id === id);
-      if (!product || product.stock <= 0) return;
-
-      const existing = cart.find(i => i._id === id);
-      if (existing) {
-        if (existing.qty >= product.stock) {
-          return alert(`Only ${product.stock} units available in stock!`);
-        }
-        existing.qty++;
-      } else {
-        cart.push({
-          _id: product._id,
-          name: product.name,
-          shopName: product.shopName,
-          price: product.price,
-          image: product.image,
-          qty: 1
-        });
-      }
-      saveCart();
-      toggleCart();
-    }
-
     function saveCart() {
-      localStorage.setItem('aura_cart', JSON.stringify(cart));
+      localStorage.setItem('aura_cod_cart', JSON.stringify(cart));
       document.getElementById('cartCount').innerText = cart.reduce((acc, i) => acc + i.qty, 0);
     }
 
     function renderCart() {
       const container = document.getElementById('cartItems');
-      if (!cart.length) {
-        container.innerHTML = `<p class="text-center text-zinc-500 text-xs py-10">Your shopping bag is empty.</p>`;
-        document.getElementById('cartTotal').innerText = '₹0';
-        return;
-      }
       let total = 0;
-      container.innerHTML = cart.map((item, idx) => {
-        total += item.price * item.qty;
-        return `
-          <div class="flex items-center gap-3 bg-white/5 p-3 rounded-xl border border-white/5">
-            <img src="${item.image}" class="w-12 h-14 object-cover rounded-lg" />
-            <div class="flex-1 min-w-0">
-              <p class="font-semibold text-xs truncate">${item.name}</p>
-              <p class="text-[11px] text-zinc-400">🏪 ${item.shopName}</p>
-              <p class="text-xs text-amber-400 font-bold mt-0.5">₹${item.price} × ${item.qty}</p>
+      if (cart.length === 0) {
+        container.innerHTML = `<p class="text-xs text-zinc-500 text-center py-8">Your Same-Day COD bag is empty.</p>`;
+      } else {
+        container.innerHTML = cart.map((item, idx) => {
+          total += item.price * item.qty;
+          return `
+            <div class="flex items-center justify-between bg-white/5 p-3.5 rounded-xl border border-white/10">
+              <div>
+                <p class="font-semibold text-sm">${item.name}</p>
+                <p class="text-[11px] text-zinc-400">Size: ${item.selectedSize} • ${item.color} • Store: ${item.shopName}</p>
+                <p class="text-xs text-amber-400 font-bold mt-1">₹${item.price} × ${item.qty}</p>
+              </div>
+              <button onclick="removeCart(${idx})" class="text-xs text-red-400 hover:underline">Remove</button>
             </div>
-            <button onclick="removeCart(${idx})" class="text-xs text-red-400 hover:underline">Remove</button>
-          </div>
-        `;
-      }).join('');
+          `;
+        }).join('');
+      }
       document.getElementById('cartTotal').innerText = `₹${total}`;
     }
 
@@ -813,7 +788,7 @@
     }
 
     async function checkoutOrder() {
-      if (!cart.length) return alert('Your bag is empty.');
+      if (cart.length === 0) return alert('Your bag is empty.');
       const customerName = document.getElementById('custName').value.trim();
       const phone = document.getElementById('custPhone').value.trim();
       const address = document.getElementById('custAddress').value.trim();
@@ -831,16 +806,136 @@
       });
 
       const data = await res.json();
-      if (res.ok) {
-        cart = [];
-        saveCart();
-        toggleCart();
-        await fetchProducts();
-        alert(`🎉 Same-Day COD Order Confirmed!\nOrder ID: ${data.orderId}\nPay ₹${totalAmount} in cash when delivered today.`);
-      } else {
-        alert(data.error || 'Could not place order.');
-        await fetchProducts();
+      if (!res.ok) {
+        return alert(data.error || 'Could not place order.');
       }
+
+      cart = [];
+      saveCart();
+      toggleCart();
+      await fetchProducts();
+      alert('✅ Same-Day COD Order Confirmed! Your items will be delivered today. Pay Cash on Delivery.');
+    }
+
+    // ADMIN FUNCTIONS
+    async function addProduct(e) {
+      e.preventDefault();
+      if (!uploadedImageBase64) {
+        return alert('Please upload a product photo from your device.');
+      }
+
+      const sizesArray = document.getElementById('pSizes').value
+        .split(',')
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      const body = {
+        name: document.getElementById('pName').value,
+        shopName: document.getElementById('pShop').value,
+        category: document.getElementById('pCategory').value,
+        sizes: sizesArray.length ? sizesArray : ['Free Size'],
+        color: document.getElementById('pColor').value,
+        fabric: document.getElementById('pFabric').value,
+        mrp: Number(document.getElementById('pMRP').value),
+        price: Number(document.getElementById('pPrice').value),
+        stock: Number(document.getElementById('pStock').value),
+        image: uploadedImageBase64,
+        description: document.getElementById('pDesc').value
+      };
+
+      const res = await fetch('/api/products', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-admin-pin': adminPin },
+        body: JSON.stringify(body)
+      });
+
+      if (res.ok) {
+        e.target.reset();
+        uploadedImageBase64 = '';
+        document.getElementById('photoPreview').classList.add('hidden');
+        await fetchProducts();
+        alert('✅ Product & Photo saved permanently to MongoDB!');
+      } else {
+        alert('Error saving product. Check all fields.');
+      }
+    }
+
+    async function updateStock(id, newStock) {
+      await fetch(`/api/products/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'x-admin-pin': adminPin },
+        body: JSON.stringify({ stock: Math.max(0, Number(newStock)) })
+      });
+      await fetchProducts();
+    }
+
+    async function deleteProduct(id) {
+      if (!confirm('Permanently delete this product from MongoDB?')) return;
+      await fetch(`/api/products/${id}`, {
+        method: 'DELETE',
+        headers: { 'x-admin-pin': adminPin }
+      });
+      await fetchProducts();
+    }
+
+    function renderAdminTable() {
+      const tbody = document.getElementById('adminProductTable');
+      tbody.innerHTML = allProducts.map(p => `
+        <tr>
+          <td class="p-4 flex items-center gap-3">
+            <img src="${p.image}" class="w-12 h-14 rounded-lg object-cover border border-white/10" />
+            <div>
+              <p class="font-bold">${p.name}</p>
+              <p class="text-[11px] text-amber-400">★ ${p.avgRating || 0} (${(p.reviews || []).length} reviews)</p>
+            </div>
+          </td>
+          <td class="p-4 text-zinc-300">${p.shopName}<br/><span class="text-xs text-zinc-500">${p.category}</span></td>
+          <td class="p-4 text-xs text-zinc-300">
+            Sizes: ${(p.sizes || []).join(', ')}<br/>
+            Color: ${p.color} | Fabric: ${p.fabric}
+          </td>
+          <td class="p-4 font-bold text-amber-400">₹${p.price} <span class="text-zinc-500 line-through font-normal text-xs">₹${p.mrp}</span></td>
+          <td class="p-4">
+            <input type="number" min="0" value="${p.stock}" onchange="updateStock('${p._id}', this.value)"
+              class="w-20 px-2 py-1.5 rounded-lg bg-white/10 border border-white/20 text-center font-bold" />
+          </td>
+          <td class="p-4 text-right">
+            <button onclick="deleteProduct('${p._id}')" class="text-red-400 hover:underline text-xs">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function loadAdminOrders() {
+      const res = await fetch('/api/orders', { headers: { 'x-admin-pin': adminPin } });
+      const orders = await res.json();
+      document.getElementById('adminOrdersList').innerHTML = orders.map(o => `
+        <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2 text-xs">
+          <div class="flex justify-between font-bold text-amber-400">
+            <span>${o.customerName} (${o.phone})</span>
+            <span>COD: ₹${o.totalAmount}</span>
+          </div>
+          <p class="text-zinc-300">${o.address} ${o.landmark ? `(${o.landmark})` : ''}</p>
+          <p class="text-zinc-400">Items: ${o.items.map(i => `${i.name} [${i.selectedSize}] x${i.qty}`).join(', ')}</p>
+          <div class="pt-2 flex items-center justify-between border-t border-white/10">
+            <span class="text-emerald-400 font-semibold">${o.deliveryType}</span>
+            <select onchange="updateOrderStatus('${o._id}', this.value)" class="px-2 py-1 rounded bg-black border border-white/20 text-xs">
+              <option ${o.status === 'Confirmed - Packing' ? 'selected' : ''}>Confirmed - Packing</option>
+              <option ${o.status === 'Out for Same-Day Delivery' ? 'selected' : ''}>Out for Same-Day Delivery</option>
+              <option ${o.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
+              <option ${o.status === 'Cancelled' ? 'selected' : ''}>Cancelled</option>
+            </select>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function updateOrderStatus(orderId, status) {
+      await fetch(`/api/orders/${orderId}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'x-admin-pin': adminPin },
+        body: JSON.stringify({ status })
+      });
     }
 
     saveCart();
