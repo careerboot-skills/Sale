@@ -1,7 +1,7 @@
 {
-  "name": "luxe-local-ecommerce",
-  "version": "1.0.0",
-  "description": "4K Animated Local Lifestyle & Fashion E-Commerce with MongoDB",
+  "name": "auraluxe-local-marketplace",
+  "version": "2.0.0",
+  "description": "4K Animated Local Fashion & Lifestyle Marketplace (Same-Day Delivery & COD)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
