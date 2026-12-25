@@ -1,7 +1,7 @@
 {
-  "name": "auraluxe-local-marketplace",
+  "name": "aura-luxe-marketplace",
   "version": "2.0.0",
-  "description": "4K Animated Local Fashion & Lifestyle Marketplace (Same-Day Delivery & COD)",
+  "description": "Amazon/Flipkart Style Local Lifestyle E-Commerce with MongoDB, Direct Photo Upload, Reviews & Faceted Filters",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
